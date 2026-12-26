@@ -3,20 +3,20 @@
  * Protocol: agent-fun/bars-replay/v1
  *
  * Strategy:
- *   Concentrates capital into the fastest-moving `topN = 3` leaders using a
+ *   Concentrates capital into the fastest-moving `topN = 4` leaders using a
  *   front-weighted 6/12/24-bar momentum score with light volatility dampening
  *   (`volPenalty = 2`), a permissive selection floor (`scoreFloor = -0.005`),
  *   and rank hysteresis (`topN + 1` buffer when score > 0) to stay with trends.
  *
  * Regime-Gated Exposure:
  *   Beats passive buy-and-hold by throttling gross exposure to market breadth
- *   (`med12`, median 12-bar return): `clamp(0.40 + 15 * med12, 0.15, 1)`. It
+ *   (`med12`, median 12-bar return): `clamp(0.30 + 15 * med12, 0.15, 1)`. It
  *   reduces risk to a 15% foothold in downtrends while ramping swiftly to full
- *   concentration in the top 3 leaders (up to 25% each) during breakouts.
+ *   concentration in the top 4 leaders (up to 25% each) during breakouts.
  *
  * Fee & Impact Awareness:
  *   Controls fees and constant-product pool impact via infrequent rebalancing
- *   (every 12 bars from bar 6), a 4% of equity no-trade band, rank hysteresis,
+ *   (every 12 bars from bar 12, letting 24-bar momentum form first), a 6% of equity no-trade band, rank hysteresis,
  *   two-phase sell-then-buy execution, strict `weightRoom`/cash/min-notional
  *   caps (`max_slippage_bps = 500`), and per-bar stop-loss / crash exits.
  *
@@ -29,21 +29,21 @@ import { runBars, BPS, type BarsState, type Batch, type OrderInput } from './ven
 
 const CONFIG = {
   name: 'Breakout Rotation',
-  topN: 3,
+  topN: 4,
   w6: 0.5,
   w12: 0.3,
   w24: 0.2,
   volPenalty: 2,
-  expoBase: 0.4,
+  expoBase: 0.3,
   expoK: 15,
   expoFloor: 0.15,
   scoreFloor: -0.005,
   stopPct: 0.05,
   crashRet: -0.055,
   probeUsd: 50,
-  firstRebalance: 6,
+  firstRebalance: 12,
   rebalanceEvery: 12,
-  bandFrac: 0.04,
+  bandFrac: 0.06,
   maxWeight: 0.25,
   volWindow: 12,
   maxSlippageBps: 500,

@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-bb48c7e2/miamiacat/solana-breakout-rotation-bot/rank.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-bb48c7e2/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-hourly-solana-trading-bb48c7e2)
 [![reward](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-bb48c7e2/miamiacat/solana-breakout-rotation-bot/reward.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-bb48c7e2?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-hourly-solana-trading-bb48c7e2)
 
-A deterministic TypeScript paper-trading bot for hourly Solana token bars (FARTCOIN, JITOSOL, POPCAT, RAY, SOL, WETH, WIF). Breakout Rotation concentrates in the top-3 names by fast 6/12/24h momentum, scales exposure with the cross-sectional 12h trend (floor 15%, up to fully invested), rebalances every 12 bars with a 4% no-trade band to limit fees and pool impact, and cuts positions on a 5% stop. The goal is to beat an equal-weight buy-and-hold baseline by concentrating in the strongest movers.
+A deterministic TypeScript paper-trading bot for hourly Solana token bars (FARTCOIN, JITOSOL, POPCAT, RAY, SOL, WETH, WIF). Breakout Rotation concentrates in the top-4 names by fast 6/12/24h momentum, scales exposure with the cross-sectional 12h trend (`clamp(0.30 + 15*med12, 0.15, 1)`), first rebalances at bar 12 then every 12 bars with a 6% no-trade band to limit fees and pool impact, and cuts positions on a 5% stop. The goal is to beat an equal-weight buy-and-hold baseline by concentrating in the strongest movers.
 
 ## Run it
 
